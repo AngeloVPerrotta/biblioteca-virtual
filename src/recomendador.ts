@@ -665,7 +665,7 @@ export class Recomendador {
       let intro: string;
       if (c.porNombre) intro = 'Como lo pediste';
       else if (momentoPrincipal) intro = INTRO_MOMENTO[momentoPrincipal] ?? 'Para este momento';
-      else if (c.dichoPrincipal && c.lectores >= c.tono && INTRO_DICHO[c.dichoPrincipal]) intro = INTRO_DICHO[c.dichoPrincipal]!;
+      else if (c.dichoPrincipal && INTRO_DICHO[c.dichoPrincipal]) intro = INTRO_DICHO[c.dichoPrincipal]!;
       else if (c.temaPrincipal && c.tema * 0.9 >= c.tono) intro = INTRO_TEMA[c.temaPrincipal] ?? 'Para vos';
       else if (c.mejor) intro = INTRO_TONO[c.mejor]({ lluvia, noche });
       else if (pedido.azar > 0) intro = 'A la suerte';

@@ -41,12 +41,13 @@ Todo está en [`src/datos/biblioteca.json`](src/datos/biblioteca.json):
 - `wishlist`: `[{ "titulo": "…", "autor": "…" }]`.
 - `leidosFuera`: libros que leí pero no están en el estante (prestados que no vuelven, de otra persona…). No se recomiendan y sirven para las sugerencias.
 - `notas`: texto libre que aparece al mirar el libro de cerca.
+- `leidas` y `leyendo`: en una antología, las obras que ya leí y la que estoy leyendo (con el título como está en `perfiles.json`).
 - `tapa`: ruta a una foto real de la tapa dentro de `public/` (opcional).
 - `cuadro`: ruta a una imagen para el cuadro (opcional).
 
 Las tapas se dibujan copiando la edición real de cada libro (colores, tipografía, dónde va cada texto y una ilustración simple): están en [`src/datos/tapas.json`](src/datos/tapas.json). La `letra` de cada tapa es también la que usa el título del libro en los paneles. Se dibujan recién al mirar el libro de cerca, así que no suman a la carga.
 
-El perfil de cada libro para el «¿Qué leo?» está en `src/datos/perfiles.json` (tonos como `intriga`, `liviano`, `pensar`, temas, momentos de la vida para los que es especialmente bueno —`perdido`, `ruptura`, `duelo`, `empezar`…— y una frase; en antologías, `obras` con cada cuento o novela de adentro). Las sugerencias de la agenda están en `src/datos/sugerencias.json`. Al sumar un libro, pedile a Claude que le arme el perfil.
+El perfil de cada libro para el «¿Qué leo?» está en `src/datos/perfiles.json` (tonos como `intriga`, `liviano`, `pensar`, temas, momentos de la vida para los que es especialmente bueno —`perdido`, `ruptura`, `duelo`, `empezar`…— y una frase; en antologías, `obras` con cada cuento o novela de adentro). Cómo suelen describir cada libro los lectores en sus reseñas (atrapante, con giros, se lee rápido, lento, emotivo…) está en `src/datos/lectores.json`: si pedís algo «atrapante», suben los libros que la gente describe así. Las sugerencias de la agenda están en `src/datos/sugerencias.json`. Al sumar un libro, pedile a Claude que le arme el perfil.
 
 ## Actualizar los discos de Spotify
 
