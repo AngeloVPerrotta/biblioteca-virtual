@@ -254,6 +254,8 @@ export class Interfaz {
       const desde = libro.prestado.desde ? ` desde el ${libro.prestado.desde.split('-').reverse().join('/')}` : '';
       notas.push(`Se lo presté a ${libro.prestado.a}${desde}.`);
     }
+    if (libro.leyendo) notas.push(`Leyendo: «${libro.leyendo}».`);
+    if (libro.leidas?.length) notas.push(`Ya leída${libro.leidas.length > 1 ? 's' : ''}: ${libro.leidas.map((t) => `«${t}»`).join(', ')}.`);
     if (libro.notas) notas.push(libro.notas);
     if (this.paraLeer?.id === libro.id) notas.unshift(this.paraLeer.texto);
     this.paraLeer = null;

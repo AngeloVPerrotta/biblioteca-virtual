@@ -77,6 +77,10 @@ export interface Libro {
   /** Estado de lectura. Sin valor = todavía no lo marqué. */
   estado?: EstadoLectura | null;
   notas?: string;
+  /** En una antología: las obras que ya leí (títulos como en perfiles.json). */
+  leidas?: string[];
+  /** En una antología: la obra que estoy leyendo ahora. */
+  leyendo?: string;
   prestado?: Prestamo | null;
   /** Foto de la tapa (ruta dentro de /public). Si falta, se dibuja una. */
   tapa?: string;

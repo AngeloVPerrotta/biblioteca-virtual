@@ -3,6 +3,7 @@
  * No usa ninguna API ni manda nada a ningún lado: interpreta el texto con un vocabulario
  * de ánimos y lo cruza con el perfil de cada libro (src/datos/perfiles.json), la hora y el clima.
  */
+import lectoresJson from './datos/lectores.json';
 import type { Libro } from './datos/tipos';
 import { hash, rng } from './util/aleatorio';
 
@@ -75,7 +76,83 @@ type Estado = 'releer' | 'nuevo' | 'retomar';
 /** Qué libros considerar según si ya los leí. */
 export type Cuales = 'todos' | 'sin-leer' | 'empezado' | 'leido';
 
+/** Cómo describen los lectores a un libro en sus reseñas (datos/lectores.json). */
+export type Dicho =
+  | 'atrapante'
+  | 'giros'
+  | 'rapido'
+  | 'lento'
+  | 'denso'
+  | 'emotivo'
+  | 'triste'
+  | 'divertido'
+  | 'oscuro'
+  | 'miedo'
+  | 'bien-escrito'
+  | 'reflexivo'
+  | 'inspirador'
+  | 'practico'
+  | 'romantico'
+  | 'repetitivo'
+  | 'cambia';
+type Dichos = Partial<Record<Dicho, number>>;
+
+const LECTORES = (lectoresJson as unknown as { libros: Record<string, Dichos & { obras?: Record<string, Dichos> }> }).libros;
+
+/** Lo de los lectores para un libro entero o para una obra de una antología (lo de la obra manda). */
+function dichosDe(libroId: string, obra?: string): Dichos {
+  const { obras, ...delLibro } = LECTORES[libroId] ?? {};
+  return obra ? { ...delLibro, ...(obras?.[obra] ?? {}) } : delLibro;
+}
+
+/** Cómo se dice en la explicación: «Los lectores suelen decir que …». */
+const DICHO_FRASE: Record<Dicho, string> = {
+  atrapante: 'es atrapante',
+  giros: 'tiene giros que no ves venir',
+  rapido: 'se lee rápido',
+  lento: 'es lento',
+  denso: 'es denso',
+  emotivo: 'emociona',
+  triste: 'es triste',
+  divertido: 'es divertido',
+  oscuro: 'es oscuro e inquietante',
+  miedo: 'da miedo',
+  'bien-escrito': 'está muy bien escrito',
+  reflexivo: 'te deja pensando',
+  inspirador: 'es inspirador',
+  practico: 'es práctico',
+  romantico: 'es romántico',
+  repetitivo: 'es repetitivo',
+  cambia: 'te cambia la cabeza',
+};
+
+const INTRO_DICHO: Partial<Record<Dicho, string>> = {
+  atrapante: 'Algo atrapante',
+  giros: 'Con giros',
+  rapido: 'Para leer de un tirón',
+  emotivo: 'Algo que emociona',
+  triste: 'Algo triste',
+  divertido: 'Para reírte un poco',
+  oscuro: 'Algo oscuro',
+  miedo: 'De miedo',
+  'bien-escrito': 'Muy bien escrito',
+  reflexivo: 'Para pensar un rato',
+  inspirador: 'Algo inspirador',
+  practico: 'Algo práctico',
+  romantico: 'Una historia de amor',
+  cambia: 'De los que te cambian la cabeza',
+};
+
+/** Lo que va en contra de lo pedido: si querés algo atrapante, mejor que no sea lento. */
+const DICHO_CONTRARIO: Partial<Record<Dicho, Dicho[]>> = {
+  atrapante: ['lento'],
+  rapido: ['denso', 'lento'],
+  divertido: ['triste'],
+};
+
 interface Efecto {
+  /** Lo que dicen los lectores que coincide con lo pedido («atrapante», «con giros»…). */
+  dicho?: Dicho;
   t?: Tonos;
   tema?: string;
   /** Un momento de la vida o un sentimiento («sin rumbo», «corazón roto», «etapa nueva»…). */
@@ -128,14 +205,18 @@ const VOCABULARIO: [string[], Efecto][] = [
   [['no puedo dormir', 'antes de dormir', 'para dormir'], { t: { calma: 0.8, liviano: 0.5 }, pesado: -0.4 }],
   [['sin pensar', 'cortar la cabeza', 'apagar la cabeza', 'no pensar'], { t: { liviano: 1, humor: 0.3, pensar: -0.6 }, pesado: -0.3 }],
   [['bajar un cambio'], { t: { calma: 1, liviano: 0.4 }, pesado: -0.4 }],
-  [['que me atrape', 'no poder soltar', 'no pueda soltar', 'que no pueda parar', 'de un tiron'], { t: { intriga: 1, aventura: 0.3 } }],
-  [['que me toque', 'me haga llorar', 'que me emocione', 'que me abrace', 'me abrace'], { t: { emocion: 1, melancolia: 0.3, calma: 0.2 } }],
+  [['que me atrape', 'no poder soltar', 'no pueda soltar', 'no lo pueda soltar', 'que no pueda parar', 'de un tiron', 'que enganche', 'page turner'], { t: { intriga: 1, aventura: 0.3 }, dicho: 'atrapante' }],
+  [['giro final', 'giros inesperados', 'con giros', 'no lo vi venir', 'que no vea venir', 'final inesperado', 'que sorprenda el final'], { t: { intriga: 0.8 }, dicho: 'giros' }],
+  [['se lea rapido', 'se lee rapido', 'facil de leer', 'rapido de leer', 'de una sentada'], { dicho: 'rapido', pesado: -0.2 }],
+  [['algo triste', 'libro triste', 'historia triste', 'que sea triste'], { t: { melancolia: 0.8, emocion: 0.5 }, dicho: 'triste' }],
+  [['me cambie la cabeza', 'me cambie la vida', 'cambie la vida', 'que me marque'], { t: { pensar: 0.6, impulso: 0.4 }, dicho: 'cambia' }],
+  [['que me toque', 'me haga llorar', 'que me emocione', 'que me abrace', 'me abrace'], { t: { emocion: 1, melancolia: 0.3, calma: 0.2 }, dicho: 'emotivo' }],
   [['de nuevo', 'otra vez', 'volver a leer', 'ya lei'], { estado: 'releer' }],
   [['nunca lei', 'no lei', 'sin leer', 'algo nuevo'], { estado: 'nuevo' }],
   [['a medias', 'a mitad', 'que deje', 'que empece', 'seguir con'], { estado: 'retomar' }],
   [['poco tiempo', 'un rato', 'sala de espera', 'viaje corto'], { largo: 'corto' }],
   [['fin de semana', 'el finde', 'tengo tiempo', 'tiempo de sobra', 'para semanas'], { largo: 'largo' }],
-  [['bien escrito', 'bien escrita'], { t: { poesia: 1 } }],
+  [['bien escrito', 'bien escrita'], { t: { poesia: 1 }, dicho: 'bien-escrito' }],
   [['buenos aires'], { tema: 'argentina' }],
   [['inteligencia artificial'], { tema: 'futuro' }],
   [['cultura general', 'que me deje algo'], { t: { aprender: 1, pensar: 0.3 } }],
@@ -185,20 +266,25 @@ const VOCABULARIO: [string[], Efecto][] = [
   [['trist', 'bajon', 'melancol', 'deprim', 'angust', 'desanim', 'apagad', '=mal', 'vacio', 'desilusion', 'decaid', 'lloro', 'llorando'], { momento: 'bajon', t: { melancolia: 0.6, emocion: 0.5, impulso: 0.3, calma: 0.3 }, pesado: -0.5 }],
 
   // Ánimos
-  [['llor', 'emocion', 'conmov', 'sensibl', 'tiern', 'ternura', '=sentir', 'sentimient'], { t: { emocion: 1, melancolia: 0.3 } }],
-  [['pens', 'reflex', 'profund', 'pregunta', 'cuestion', 'sentido'], { t: { pensar: 1, aprender: 0.2 } }],
-  [['livian', 'ligero', 'ligerit', 'facil', 'simple', 'tranqui', 'relaj', 'descans', 'desconect', '=light', 'pavada', 'entreten', 'pasatiempo', '=leve'], { t: { liviano: 1, humor: 0.3, calma: 0.2 }, pesado: -0.3 }],
-  [['=reir', 'reirme', '=risa', 'risas', 'gracios', 'divert', 'humor', 'chiste', '=joda', 'carcaj', 'comedi', 'absurd'], { t: { humor: 1, liviano: 0.5 } }],
-  [['suspens', 'misteri', 'intriga', 'atrap', 'engan', 'adict', 'devor', '=giros', 'enigm'], { t: { intriga: 1, aventura: 0.2 } }],
+  [['llor', 'emocion', 'conmov', 'sensibl', 'tiern', 'ternura', '=sentir', 'sentimient', 'emotiv'], { t: { emocion: 1, melancolia: 0.3 }, dicho: 'emotivo' }],
+  [['pens', 'reflex', 'profund', 'pregunta', 'cuestion', 'sentido'], { t: { pensar: 1, aprender: 0.2 }, dicho: 'reflexivo' }],
+  [['practic', '=util', 'utiles', 'herramient', '=tips', 'consejo'], { t: { aprender: 0.6, impulso: 0.4 }, dicho: 'practico' }],
+  [['=lento', '=lenta'], { dicho: 'lento' }],
+  [['=denso', '=densa', '=pesado', '=pesada'], { pesado: 0.5, dicho: 'denso' }],
+  [['livian', 'ligero', 'ligerit', 'facil', 'simple', 'tranqui', 'relaj', 'descans', 'desconect', '=light', 'pavada', 'entreten', 'pasatiempo', '=leve'], { t: { liviano: 1, humor: 0.3, calma: 0.2 }, pesado: -0.3, dicho: 'rapido' }],
+  [['=reir', 'reirme', '=risa', 'risas', 'gracios', 'divert', 'humor', 'chiste', '=joda', 'carcaj', 'comedi', 'absurd'], { t: { humor: 1, liviano: 0.5 }, dicho: 'divertido' }],
+  [['atrap', 'engan', 'adict', 'devor'], { t: { intriga: 1, aventura: 0.2 }, dicho: 'atrapante' }],
+  [['=giros', '=giro'], { t: { intriga: 0.8 }, dicho: 'giros' }],
+  [['suspens', 'misteri', 'intriga', 'enigm'], { t: { intriga: 1, aventura: 0.2 } }],
   [['policial', 'detectiv', 'crimen', 'asesin', 'thriller', 'investig'], { t: { intriga: 1 }, tema: 'policial' }],
   [['aventur', 'viaj', 'escap', 'epic', 'accion', 'tesoro', 'emocionant'], { t: { aventura: 1, intriga: 0.3 } }],
   [['ladron', '=robo', '=robos', '=golpe', 'lupin', 'arsene'], { t: { aventura: 0.8, intriga: 0.5 }, tema: 'lupin' }],
-  [['miedo', 'terror', 'horror', 'fantasm', 'sobrenatural', 'escalofr'], { t: { oscuro: 1, intriga: 0.4 }, tema: 'terror' }],
-  [['oscur', 'inquiet', 'perturb', 'macabr', 'sinies', '=sangre', 'tenebr', '=dark', 'retorcid'], { t: { oscuro: 1, intriga: 0.3 } }],
-  [['amor', 'romant', 'romance', '=pareja', 'vincul', 'relacion', '=beso', '=besos', 'corazon'], { t: { amor: 1, emocion: 0.3 } }],
+  [['miedo', 'terror', 'horror', 'fantasm', 'sobrenatural', 'escalofr'], { t: { oscuro: 1, intriga: 0.4 }, tema: 'terror', dicho: 'miedo' }],
+  [['oscur', 'inquiet', 'perturb', 'macabr', 'sinies', '=sangre', 'tenebr', '=dark', 'retorcid'], { t: { oscuro: 1, intriga: 0.3 }, dicho: 'oscuro' }],
+  [['amor', 'romant', 'romance', '=pareja', 'vincul', 'relacion', '=beso', '=besos', 'corazon'], { t: { amor: 1, emocion: 0.3 }, dicho: 'romantico' }],
   [['aprend', 'estudi', 'conocimient', 'entend', 'curios', '=dato', '=datos', '=saber', 'informar', 'ensayo'], { t: { aprender: 1, pensar: 0.3 } }],
-  [['motiv', 'inspir', '=animo', 'animarme', 'energi', '=fuerza', 'cambiar', 'crecer', 'mejorar', 'disciplin', 'empuj', 'objetivo', '=meta', '=metas', 'exito', 'emprend', 'arrancar', 'levantar', 'enfoc', 'superar'], { t: { impulso: 1, liviano: 0.2 } }],
-  [['poesi', 'poet', '=verso', 'versos', '=bello', 'bella', 'belleza', 'prosa', 'lenguaje', 'literari'], { t: { poesia: 1 } }],
+  [['motiv', 'inspir', '=animo', 'animarme', 'energi', '=fuerza', 'cambiar', 'crecer', 'mejorar', 'disciplin', 'empuj', 'objetivo', '=meta', '=metas', 'exito', 'emprend', 'arrancar', 'levantar', 'enfoc', 'superar'], { t: { impulso: 1, liviano: 0.2 }, dicho: 'inspirador' }],
+  [['poesi', 'poet', '=verso', 'versos', '=bello', 'bella', 'belleza', 'prosa', 'lenguaje', 'literari'], { t: { poesia: 1 }, dicho: 'bien-escrito' }],
   [['=lindo', '=linda', 'algo lindo'], { t: { poesia: 0.5, emocion: 0.4, liviano: 0.3 } }],
   [['calma', '=paz', 'seren', 'nervi', 'medit', 'respir', 'silenci', 'paciencia'], { t: { calma: 1, liviano: 0.4 }, pesado: -0.5 }],
   [['dormir', '=sueno', '=cama', 'insomni'], { t: { calma: 0.7, liviano: 0.5 }, pesado: -0.3 }],
@@ -321,13 +407,15 @@ interface Pedido {
   pesado: number;
   azar: number;
   nombres: Set<string>;
+  /** Cómo quiere que lo describan los lectores: «atrapante», «con giros»… (negativo: que no lo sea). */
+  dichos: Map<Dicho, number>;
   /** Cuántas cosas se entendieron del texto. */
   senales: number;
 }
 
 export class Recomendador {
   /** Lo que se puede recomendar: libros enteros u obras dentro de una antología. */
-  private readonly candidatos: { clave: string; libro: Libro; perfil: Perfil; obra?: Obra; grosor: number }[] = [];
+  private readonly candidatos: { clave: string; libro: Libro; perfil: Perfil; obra?: Obra; grosor: number; estado: Libro['estado']; dichos: Dichos }[] = [];
   private readonly indiceNombres = new Map<string, Set<string>>();
 
   constructor(libros: Libro[], perfiles: Record<string, Perfil | string>) {
@@ -335,7 +423,7 @@ export class Recomendador {
       const perfil = perfiles[libro.id];
       if (typeof perfil !== 'object') continue;
       if (!perfil.obras?.length) {
-        this.candidatos.push({ clave: libro.id, libro, perfil, grosor: libro.grosor });
+        this.candidatos.push({ clave: libro.id, libro, perfil, grosor: libro.grosor, estado: libro.estado ?? null, dichos: dichosDe(libro.id) });
         continue;
       }
       // Una antología se recomienda obra por obra, cada una con su propio perfil
@@ -345,6 +433,17 @@ export class Recomendador {
           libro,
           obra,
           grosor: GROSOR_OBRA[obra.largo],
+          dichos: dichosDe(libro.id, obra.titulo),
+          // Cada obra tiene su propio estado: la que leí, la que estoy leyendo, o todavía no
+          estado: libro.leidas?.includes(obra.titulo)
+            ? 'leido'
+            : libro.leyendo === obra.titulo
+              ? 'empezado'
+              : libro.estado === 'leido'
+                ? 'leido'
+                : libro.estado === 'empezado'
+                  ? 'sin-leer'
+                  : (libro.estado ?? null),
           perfil: {
             tonos: obra.tonos,
             temas: [...perfil.temas, ...(obra.temas ?? [])],
@@ -386,6 +485,7 @@ export class Recomendador {
       pesado: 0,
       azar: 0,
       nombres: new Set(),
+      dichos: new Map(),
       senales: 0,
     };
     const aplicar = (e: Efecto, negado: boolean) => {
@@ -397,6 +497,7 @@ export class Recomendador {
       if (e.largo) pedido.largo = negado ? (e.largo === 'corto' ? 'largo' : 'corto') : e.largo;
       if (e.estado) pedido.estado = negado ? (e.estado === 'releer' ? 'nuevo' : null) : e.estado;
       if (e.azar) pedido.azar = Math.max(pedido.azar, negado ? 0 : e.azar);
+      if (e.dicho) pedido.dichos.set(e.dicho, (pedido.dichos.get(e.dicho) ?? 0) + (negado ? -1 : 1));
       if (negado) {
         // «nada triste», «sin terror»: además de evitar eso, mejor algo no tan duro
         const t = e.t ?? {};
@@ -483,8 +584,8 @@ export class Recomendador {
 
     const norma = Math.hypot(...TONOS.map((t) => pedido.tonos[t])) || 1;
     const puntuados = this.candidatos
-      .filter(({ libro }) => !libro.prestado && (cuales === 'todos' || libro.estado === cuales))
-      .map(({ clave, libro, perfil, obra, grosor }) => {
+      .filter(({ libro, estado }) => !libro.prestado && (cuales === 'todos' || estado === cuales))
+      .map(({ clave, libro, perfil, obra, grosor, estado, dichos }) => {
         let tono = 0;
         let mejor: Tono | null = null;
         let mejorValor = 0;
@@ -506,7 +607,20 @@ export class Recomendador {
         let momento = 0;
         for (const [m, w] of pedido.momentos) if (perfil.momentos?.includes(m)) momento += w;
         const porNombre = pedido.nombres.has(clave);
-        let total = tono + tema * 0.9 + momento * 0.9 + (porNombre ? 1.6 : 0);
+        // Lo que dicen los lectores: si pedís algo atrapante, suben los que la gente describe así
+        let lectores = 0;
+        let dichoPrincipal: Dicho | null = null;
+        let mejorDicho = 0;
+        for (const [d, w] of pedido.dichos) {
+          const v = dichos[d] ?? 0;
+          lectores += w * v * 0.9;
+          if (w > 0 && v * w > mejorDicho) {
+            mejorDicho = v * w;
+            dichoPrincipal = d;
+          }
+          if (w > 0) for (const c of DICHO_CONTRARIO[d] ?? []) lectores -= w * (dichos[c] ?? 0) * 0.5;
+        }
+        let total = tono + tema * 0.9 + momento * 0.9 + lectores + (porNombre ? 1.6 : 0);
         if (perfil.referencia && tema <= 0 && !porNombre) total -= 3;
 
         const g = grosor;
@@ -515,7 +629,7 @@ export class Recomendador {
         if (pedido.largo === 'largo') total += g >= 2.4 ? 0.35 : -(2.4 - g) * 0.4;
         total += pedido.pesado * (perfil.pesado ?? 0) * 0.8;
 
-        const e = libro.estado ?? null;
+        const e = estado ?? null;
         // Con «Cualquiera» la biblioteca prefiere lo empezado y lo no leído
         if (cuales === 'todos') total += e === 'leido' ? -0.35 : e === 'empezado' ? 0.2 : e === 'sin-leer' ? 0.25 : 0;
         if (pedido.estado === 'releer') total += e === 'leido' ? 0.5 : -0.1;
@@ -525,7 +639,7 @@ export class Recomendador {
         for (const t of TONOS) total += (ambiente[t] ?? 0) * (perfil.tonos[t] ?? 0) * pesoAmbiente;
         total += azar() * (0.12 + pedido.azar * 0.9 + (especifico ? 0 : 0.3));
 
-        return { libro, perfil, obra, grosor, total, mejor, temaPrincipal, porNombre, tono, tema };
+        return { libro, perfil, obra, grosor, estado, dichos, total, mejor, temaPrincipal, porNombre, tono, tema, lectores, dichoPrincipal };
       })
       .sort((a, b) => b.total - a.total);
 
@@ -551,6 +665,7 @@ export class Recomendador {
       let intro: string;
       if (c.porNombre) intro = 'Como lo pediste';
       else if (momentoPrincipal) intro = INTRO_MOMENTO[momentoPrincipal] ?? 'Para este momento';
+      else if (c.dichoPrincipal && c.lectores >= c.tono && INTRO_DICHO[c.dichoPrincipal]) intro = INTRO_DICHO[c.dichoPrincipal]!;
       else if (c.temaPrincipal && c.tema * 0.9 >= c.tono) intro = INTRO_TEMA[c.temaPrincipal] ?? 'Para vos';
       else if (c.mejor) intro = INTRO_TONO[c.mejor]({ lluvia, noche });
       else if (pedido.azar > 0) intro = 'A la suerte';
@@ -563,13 +678,18 @@ export class Recomendador {
       else intro = noche ? 'Para esta hora' : lluvia ? 'Para un día de lluvia' : 'Una recomendación';
 
       const partes = [c.perfil.frase];
-      const e = c.libro.estado;
+      if (c.dichoPrincipal) {
+        const muchos = (c.dichos[c.dichoPrincipal] ?? 0) >= 1;
+        partes.push(`${muchos ? 'Los lectores suelen decir' : 'Varios lectores dicen'} que ${DICHO_FRASE[c.dichoPrincipal]}.`);
+      }
+      const e = c.estado;
       if (c.obra) {
-        // Dónde está la obra y cómo va ese libro
+        // Dónde está la obra y cómo vas con ella
         const libro = `«${c.libro.titulo}»`;
-        if (e === 'empezado') partes.push(`Está en tu ${libro}, que dejaste por la mitad.`);
+        if (e === 'empezado') partes.push(`La estás leyendo ahora, en tu ${libro}.`);
+        else if (e === 'leido') partes.push(`Ya la leíste, está en tu ${libro}.`);
+        else if (c.libro.estado === 'empezado') partes.push(`Está en tu ${libro}, que ya empezaste.`);
         else if (e === 'sin-leer') partes.push(`Está en tu ${libro}, que todavía no empezaste.`);
-        else if (e === 'leido') partes.push(`Está en tu ${libro}, que ya leíste.`);
         else partes.push(`Está en tu ${libro}.`);
       } else if (e === 'empezado') partes.push('Lo dejaste por la mitad, es un buen momento para retomarlo.');
       else if (e === 'sin-leer') partes.push('Todavía no lo leíste.');

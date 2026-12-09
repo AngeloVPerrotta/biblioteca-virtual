@@ -1,5 +1,5 @@
 {
-  "leyendoAhora": null,
+  "leyendoAhora": "summa-ggm",
   "wishlist": [
     { "titulo": "El cisne negro", "autor": "Nassim Nicholas Taleb" },
     { "titulo": "Pensar rápido, pensar despacio", "autor": "Daniel Kahneman" },
@@ -34,7 +34,7 @@
       "lomo": { "fondo": "#dccaa5", "texto": "#3a2e24", "fuente": "garamond", "horizontal": true, "borde": "#8a7a5a", "logo": "texto", "logoTexto": "Seix Barral", "gastado": 0.6 } },
     { "id": "el-banquete", "estado": "sin-leer", "titulo": "El banquete", "autor": "Platón", "alto": 20, "grosor": 1.6, "ancho": 13,
       "lomo": { "fondo": "#191919", "texto": "#f1f1ee", "fuente": "sans", "mayus": true, "autorMayus": true, "orden": "autor-titulo", "logo": "letra", "logoTexto": "P", "colorLogo": "#f1f1ee" } },
-    { "id": "summa-ggm", "estado": "sin-leer", "titulo": "Narrativa completa I", "autor": "Gabriel García Márquez", "editorial": "Seix Barral · Summa Literaria", "alto": 25, "grosor": 6, "ancho": 17,
+    { "id": "summa-ggm", "estado": "empezado", "leidas": ["Relato de un náufrago"], "leyendo": "El coronel no tiene quien le escriba", "titulo": "Narrativa completa I", "autor": "Gabriel García Márquez", "editorial": "Seix Barral · Summa Literaria", "alto": 25, "grosor": 6, "ancho": 17,
       "lomo": { "fondo": "#6a3a22", "texto": "#ead9ad", "estilo": "cuero", "fuente": "serif", "horizontal": true, "acento": "#8a4c2a", "logo": "texto", "logoTexto": "Seix Barral", "brillo": 0.7 } },
     { "id": "ajedrez-neuronas", "estado": "leido", "titulo": "Iniciación y permanencia en el gimnasio de las neuronas: el ajedrez", "autor": "Rodolfo Garbarino y Maximiliano Preuss", "alto": 23, "grosor": 1.8, "ancho": 15.5,
       "lomo": { "fondo": "#232a3d", "texto": "#ececec", "fuente": "sans", "mayus": true, "orden": "titulo-autor", "textoAutor": "M.I. Rodolfo Garbarino · Lic. Maximiliano Preuss", "gastado": 0.35 } },
