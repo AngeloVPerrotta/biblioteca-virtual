@@ -593,6 +593,37 @@
         { "texto": "ANAGRAMA", "fuente": "sans", "peso": 600, "color": "#2b2b2b", "y": 0.91, "tam": 0.03, "espaciado": 0.28 }
       ]
     },
+    "ciencia-para-todos": {
+      "letra": { "fuente": "condensada", "peso": 700, "mayus": true },
+      "fondo": "#121212",
+      "dibujos": [
+        { "tipo": "rect", "x": 0.12, "y": 0, "w": 0.005, "h": 0.36, "color": "#8a8a8a" },
+        { "tipo": "rect", "x": 0.12, "y": 0.36, "w": 0.88, "h": 0.005, "color": "#8a8a8a" },
+        { "tipo": "mosaico", "cx": 0.5, "cy": 0.68, "r": 4, "tam": 0.085 }
+      ],
+      "textos": [
+        { "texto": "UN POCO\nDE CIENCIA\nPARA TODO\nEL MUNDO", "fuente": "condensada", "peso": 700, "color": "#f4f4f2", "x": 0.17, "y": 0.05, "tam": 0.13, "alinear": "izq", "interlineado": 0.98 },
+        { "texto": "CLAUDE ALLÈGRE", "fuente": "condensada", "peso": 600, "color": "#9a9a9a", "x": 0.17, "y": 0.39, "tam": 0.08, "alinear": "izq", "espaciado": 0.02 },
+        { "texto": "PAIDÓS TRANSICIONES", "fuente": "sans", "peso": 600, "color": "#d8d8d8", "x": 0.055, "y": 0.97, "tam": 0.032, "alinear": "izq", "espaciado": 0.08, "girado": true }
+      ]
+    },
+    "fahrenheit-451": {
+      "letra": { "fuente": "condensada", "peso": 700, "mayus": true },
+      "fondo": "#3552ad",
+      "dibujos": [
+        { "tipo": "rect", "x": 0.1, "y": 0.06, "w": 0.8, "h": 0.25, "color": "#cdd6ea" },
+        { "tipo": "foto", "x": 0.1, "y": 0.32, "w": 0.8, "h": 0.6, "color": "#b9c9de", "color2": "#3b3f4a" },
+        { "tipo": "rect", "x": 0.52, "y": 0.42, "w": 0.34, "h": 0.05, "color": "#c63a2e" },
+        { "tipo": "retrato", "cx": 0.62, "base": 0.92, "alto": 0.42, "color": "#141518" },
+        { "tipo": "retrato", "cx": 0.32, "base": 0.97, "alto": 0.36, "color": "#1c1d22" }
+      ],
+      "textos": [
+        { "texto": "Biblioteca de Ciencia Ficción   8", "fuente": "sans", "peso": 600, "color": "#e9eef8", "y": 0.015, "tam": 0.042 },
+        { "texto": "FAHRENHEIT\n451", "fuente": "condensada", "peso": 700, "color": "#1d2f7a", "x": 0.15, "y": 0.08, "tam": 0.15, "alinear": "izq", "interlineado": 0.92 },
+        { "texto": "Ray Bradbury", "fuente": "sans", "peso": 700, "color": "#1d2f7a", "x": 0.15, "y": 0.255, "tam": 0.055, "alinear": "izq" },
+        { "texto": "HYSPAMÉRICA", "fuente": "sans", "peso": 700, "color": "#e9eef8", "y": 0.94, "tam": 0.036, "espaciado": 0.12 }
+      ]
+    },
     "disfruta-tu-ocio": {
       "letra": { "fuente": "sans", "peso": 700 },
       "fondo": "#bcd8ee", "degrade": "#eef3f4",

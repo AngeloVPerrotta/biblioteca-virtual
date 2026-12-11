@@ -9,7 +9,7 @@
     { "titulo": "Historias de diván", "autor": "Gabriel Rolón" },
     { "titulo": "Los peligros de fumar en la cama", "autor": "Mariana Enriquez" },
     { "titulo": "Stoner", "autor": "John Williams" },
-    { "titulo": "Fahrenheit 451", "autor": "Ray Bradbury" }
+    { "titulo": "Fahrenheit 451", "autor": "Ray Bradbury", "conseguido": true }
   ],
   "leidosFuera": [
     { "titulo": "Romper el círculo", "autor": "Colleen Hoover", "nota": "No está en el estante" },
@@ -145,6 +145,10 @@
     { "id": "disfruta-tu-ocio", "estado": "sin-leer", "titulo": "Disfruta tu ocio", "autor": "Carlos G. Vallés", "alto": 21, "grosor": 1.4, "ancho": 13.5,
       "lomo": { "fondo": "#e8e8ee", "texto": "#3a4a6a", "fuente": "sans", "orden": "autor-titulo", "bandas": [[0.86, 1, "#a9c94a"]], "logo": "texto", "logoTexto": "vivencia", "colorLogo": "#2f3a1a" } },
     { "id": "nuestra-parte-de-noche", "estado": "sin-leer", "titulo": "Nuestra parte de noche", "autor": "Mariana Enriquez", "editorial": "Anagrama", "alto": 22, "grosor": 4.4, "ancho": 14,
-      "lomo": { "fondo": "#f0e8d1", "texto": "#1f1f1f", "fuente": "garamond-cursiva", "fuenteAutor": "sans", "autorMayus": true, "textoAutor": "Enriquez", "orden": "titulo-autor", "logo": "triangulo", "colorLogo": "#1f1f1f" } }
+      "lomo": { "fondo": "#f0e8d1", "texto": "#1f1f1f", "fuente": "garamond-cursiva", "fuenteAutor": "sans", "autorMayus": true, "textoAutor": "Enriquez", "orden": "titulo-autor", "logo": "triangulo", "colorLogo": "#1f1f1f" } },
+    { "id": "ciencia-para-todos", "estado": "sin-leer", "titulo": "Un poco de ciencia para todo el mundo", "autor": "Claude Allègre", "editorial": "Paidós · Transiciones", "alto": 23, "grosor": 2.6, "ancho": 15,
+      "lomo": { "fondo": "#151515", "texto": "#f4f4f2", "colorAutor": "#a3a3a3", "fuente": "condensada", "fuenteAutor": "condensada", "mayus": true, "autorMayus": true, "orden": "autor-titulo", "logo": "texto", "logoTexto": "Paidós", "colorLogo": "#d0d0d0", "brillo": 0.55 } },
+    { "id": "fahrenheit-451", "estado": "sin-leer", "titulo": "Fahrenheit 451", "autor": "Ray Bradbury", "editorial": "Hyspamérica · Biblioteca de Ciencia Ficción", "alto": 18.5, "grosor": 1.3, "ancho": 11.5,
+      "lomo": { "fondo": "#3552ad", "texto": "#f1f3f8", "fuente": "condensada", "fuenteAutor": "sans", "mayus": true, "orden": "titulo-autor", "logo": "letra", "logoTexto": "8", "colorLogo": "#f1f3f8", "gastado": 0.9, "brillo": 0.35 } }
   ]
 }

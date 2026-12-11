@@ -1611,5 +1611,35 @@
     "momentos": [
       "familia"
     ]
+  },
+  "ciencia-para-todos": {
+    "tonos": {
+      "aprender": 1,
+      "pensar": 0.6,
+      "liviano": 0.2
+    },
+    "temas": [
+      "ciencia"
+    ],
+    "pesado": 0.1,
+    "frase": "Un científico francés recorre la física, la química, la vida y el universo, explicados para cualquiera."
+  },
+  "fahrenheit-451": {
+    "tonos": {
+      "pensar": 0.9,
+      "oscuro": 0.6,
+      "intriga": 0.5,
+      "melancolia": 0.3
+    },
+    "temas": [
+      "futuro",
+      "clasico"
+    ],
+    "pesado": 0.4,
+    "frase": "Un bombero que quema libros empieza a leerlos: una distopía corta y directa sobre una sociedad que dejó de pensar.",
+    "momentos": [
+      "existencial",
+      "estancado"
+    ]
   }
 }

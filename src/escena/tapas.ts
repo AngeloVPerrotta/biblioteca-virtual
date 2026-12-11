@@ -30,6 +30,8 @@ interface TextoTapa {
   ancho?: number;
   recuadro?: boolean;
   sombra?: boolean;
+  /** Texto vertical que se lee de abajo hacia arriba, desde (x, y). */
+  girado?: boolean;
   /** Achica el ancho de las letras (tipografías altas y angostas). */
   estrecho?: number;
 }
@@ -91,12 +93,17 @@ function escribir(ctx: Ctx, t: TextoTapa, W: number, H: number) {
     ctx.shadowBlur = px * 0.12;
     ctx.shadowOffsetY = px * 0.03;
   }
+  if (t.girado) {
+    ctx.translate(x, t.y * H);
+    ctx.rotate(-Math.PI / 2);
+  }
   lineas.forEach((l, i) => {
-    const y = t.y * H + i * alto;
-    if (estrecho === 1) ctx.fillText(l, x, y);
+    const y = t.girado ? i * alto : t.y * H + i * alto;
+    const xl = t.girado ? 0 : x;
+    if (estrecho === 1) ctx.fillText(l, xl, y);
     else {
       ctx.save();
-      ctx.translate(x, y);
+      ctx.translate(xl, y);
       ctx.scale(estrecho, 1);
       ctx.fillText(l, 0, 0);
       ctx.restore();
@@ -823,6 +830,31 @@ function dibujar(ctx: Ctx, d: Dibujo, W: number, H: number, r: () => number, fon
         ctx.fillStyle = `rgba(255,255,255,${r() * 0.8})`;
         ctx.fillRect(r() * W, r() * H, 1.2, 1.2);
       }
+      break;
+    }
+    case 'mosaico': {
+      // Un rombo de fotitos cuadradas de colores, como el de la tapa de Allègre
+      const n = num(d, 'r', 4);
+      const lado = num(d, 'tam', 0.08) * W;
+      const paleta = ['#6a4c9c', '#2f6fb3', '#c8453a', '#e0a73a', '#3c9a6a', '#d9d4c8', '#1f3550', '#8a2f6f', '#4fa3c7', '#b8b0a0', '#e2d24a', '#5d7a3a', '#a0372b', '#2a2a2a', '#cfe3ef', '#e07a3a'];
+      for (let i = -n; i <= n; i++)
+        for (let j = -n; j <= n; j++) {
+          const dist = Math.abs(i) + Math.abs(j);
+          if (dist > n + 1 || (dist === n + 1 && r() < 0.5)) continue;
+          const x = cx + i * lado - lado / 2;
+          const y = cy + j * lado - lado / 2;
+          const g = ctx.createLinearGradient(x, y, x + lado, y + lado);
+          const c = paleta[Math.floor(r() * paleta.length)];
+          g.addColorStop(0, rgba(c, 1));
+          g.addColorStop(1, rgba(paleta[Math.floor(r() * paleta.length)], 0.9));
+          ctx.fillStyle = g;
+          ctx.fillRect(x + lado * 0.04, y + lado * 0.04, lado * 0.92, lado * 0.92);
+          // Un detalle por foto: una mancha o una forma, para que no sean planas
+          ctx.fillStyle = `rgba(${r() > 0.5 ? '255,255,255' : '0,0,0'},${0.15 + r() * 0.25})`;
+          ctx.beginPath();
+          ctx.ellipse(x + lado * (0.2 + r() * 0.6), y + lado * (0.2 + r() * 0.6), lado * (0.1 + r() * 0.25), lado * (0.08 + r() * 0.2), r() * 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
       break;
     }
     case 'bombillas': {
