@@ -74,6 +74,7 @@
     "disfruta-tu-ocio": { "reflexivo": 1, "rapido": 1, "inspirador": 0.6 },
     "nuestra-parte-de-noche": { "atrapante": 1, "oscuro": 1, "miedo": 1, "bien-escrito": 0.6 },
     "ciencia-para-todos": { "reflexivo": 0.6, "denso": 0.6 },
-    "fahrenheit-451": { "reflexivo": 1, "rapido": 1, "oscuro": 0.6, "bien-escrito": 0.6 }
+    "fahrenheit-451": { "reflexivo": 1, "rapido": 1, "oscuro": 0.6, "bien-escrito": 0.6 },
+    "tren-medianoche": { "emotivo": 0.6, "romantico": 0.6, "rapido": 0.6, "reflexivo": 0.6 }
   }
 }

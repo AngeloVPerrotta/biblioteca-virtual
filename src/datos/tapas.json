@@ -624,6 +624,28 @@
         { "texto": "HYSPAMÉRICA", "fuente": "sans", "peso": 700, "color": "#e9eef8", "y": 0.94, "tam": 0.036, "espaciado": 0.12 }
       ]
     },
+    "tren-medianoche": {
+      "letra": { "fuente": "maquina", "mayus": true },
+      "fondo": "#141a33",
+      "dibujos": [
+        { "tipo": "ventanas", "x": 0.03, "y": 0.05, "w": 0.94, "h": 0.52, "color": "#2e4b8f", "luz": "#e8b84a", "cols": 7, "filas": 6 },
+        { "tipo": "rect", "x": 0, "y": 0.125, "w": 1, "h": 0.07, "color": "#141a33" },
+        { "tipo": "rect", "x": 0, "y": 0.28, "w": 1, "h": 0.085, "color": "#141a33" },
+        { "tipo": "rect", "x": 0, "y": 0.44, "w": 1, "h": 0.075, "color": "#141a33" },
+        { "tipo": "rect", "x": 0.88, "y": 0.455, "w": 0.09, "h": 0.045, "color": "#e8b84a" },
+        { "tipo": "rect", "x": 0, "y": 0.6, "w": 1, "h": 0.4, "color": "#0f1428" },
+        { "tipo": "rect", "x": 0.1, "y": 0.66, "w": 0.2, "h": 0.22, "color": "#2e4b8f" },
+        { "tipo": "rect", "x": 0.4, "y": 0.66, "w": 0.2, "h": 0.22, "color": "#e8b84a" },
+        { "tipo": "persona", "cx": 0.5, "base": 0.88, "alto": 0.15, "color": "#141a33" },
+        { "tipo": "rect", "x": 0.7, "y": 0.66, "w": 0.2, "h": 0.22, "color": "#2e4b8f" },
+        { "tipo": "rect", "x": 0, "y": 0.93, "w": 1, "h": 0.012, "color": "#e8b84a" }
+      ],
+      "textos": [
+        { "texto": "MATT HAIG", "fuente": "maquina", "color": "#f0c53a", "y": 0.135, "tam": 0.065, "espaciado": 0.14 },
+        { "texto": "EL TREN", "fuente": "maquina", "color": "#f3ead6", "y": 0.29, "tam": 0.1 },
+        { "texto": "DE LA MEDIANOCHE", "fuente": "maquina", "color": "#f3ead6", "y": 0.452, "tam": 0.08 }
+      ]
+    },
     "disfruta-tu-ocio": {
       "letra": { "fuente": "sans", "peso": 700 },
       "fondo": "#bcd8ee", "degrade": "#eef3f4",

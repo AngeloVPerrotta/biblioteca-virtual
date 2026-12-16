@@ -1641,5 +1641,24 @@
       "existencial",
       "estancado"
     ]
+  },
+  "tren-medianoche": {
+    "tonos": {
+      "emocion": 0.9,
+      "amor": 0.8,
+      "pensar": 0.6,
+      "melancolia": 0.5,
+      "aventura": 0.4
+    },
+    "temas": [
+      "romance"
+    ],
+    "pesado": 0.4,
+    "frase": "Un tren que recorre los momentos de una vida lleva a Wilbur de vuelta a Maggie, el amor que dejó escapar: segundas oportunidades en el universo de La biblioteca de la medianoche.",
+    "momentos": [
+      "ruptura",
+      "nostalgia",
+      "existencial"
+    ]
   }
 }
