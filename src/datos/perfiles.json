@@ -1660,5 +1660,27 @@
       "nostalgia",
       "existencial"
     ]
+  },
+  "dragon-princesa": {
+    "tonos": {
+      "amor": 0.6,
+      "oscuro": 0.6,
+      "pensar": 0.6,
+      "melancolia": 0.5,
+      "poesia": 0.5,
+      "emocion": 0.5
+    },
+    "temas": [
+      "argentina",
+      "clasico",
+      "romance"
+    ],
+    "pesado": 0.5,
+    "frase": "La primera parte de Sobre héroes y tumbas, adaptada por Sabato: Martín conoce a Alejandra en un banco del Parque Lezama y empieza un amor raro y oscuro.",
+    "momentos": [
+      "enamorado",
+      "soledad",
+      "existencial"
+    ]
   }
 }

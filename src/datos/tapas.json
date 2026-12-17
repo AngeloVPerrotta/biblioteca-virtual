@@ -646,6 +646,31 @@
         { "texto": "DE LA MEDIANOCHE", "fuente": "maquina", "color": "#f3ead6", "y": 0.452, "tam": 0.08 }
       ]
     },
+    "dragon-princesa": {
+      "letra": { "fuente": "garamond" },
+      "fondo": "#46503f",
+      "dibujos": [
+        { "tipo": "foto", "x": 0, "y": 0, "w": 1, "h": 0.42, "color": "#55606a", "color2": "#3a4433" },
+        { "tipo": "arbol", "cx": 0.12, "base": 0.45, "alto": 0.5, "color": "#2c2a24" },
+        { "tipo": "arbol", "cx": 0.86, "base": 0.45, "alto": 0.45, "color": "#33302a" },
+        { "tipo": "rect", "x": 0, "y": 0.4, "w": 1, "h": 0.16, "color": "#2e4a2a", "textura": true },
+        { "tipo": "foto", "x": 0, "y": 0.56, "w": 1, "h": 0.44, "color": "#8c7656", "color2": "#bba684" },
+        { "tipo": "rect", "x": 0.12, "y": 0.645, "w": 0.7, "h": 0.05, "color": "#dcdcd4" },
+        { "tipo": "rect", "x": 0.15, "y": 0.695, "w": 0.64, "h": 0.04, "color": "#b9b8ae" },
+        { "tipo": "rect", "x": 0.18, "y": 0.735, "w": 0.12, "h": 0.07, "color": "#cfcec6" },
+        { "tipo": "rect", "x": 0.64, "y": 0.735, "w": 0.1, "h": 0.06, "color": "#cfcec6" },
+        { "tipo": "rect", "x": 0.08, "y": 0.04, "w": 0.84, "h": 0.003, "color": "#f2f0ea" },
+        { "tipo": "rect", "x": 0.08, "y": 0.17, "w": 0.84, "h": 0.003, "color": "#f2f0ea" },
+        { "tipo": "rect", "x": 0.215, "y": 0.27, "w": 0.003, "h": 0.71, "color": "#f2f0ea" },
+        { "tipo": "rect", "x": 0.7, "y": 0.27, "w": 0.003, "h": 0.71, "color": "#f2f0ea" }
+      ],
+      "textos": [
+        { "texto": "SÁBATO", "fuente": "garamond", "peso": 500, "color": "#f2f0ea", "y": 0.045, "tam": 0.2, "sombra": true },
+        { "texto": "El dragón y\nla princesa", "fuente": "garamond", "peso": 700, "color": "#f2f0ea", "x": 0.23, "y": 0.19, "tam": 0.085, "alinear": "izq", "interlineado": 1, "sombra": true },
+        { "texto": "CLUB DE LA REINA (QUEEN'S CLUB)", "fuente": "mono", "peso": 500, "color": "#4a4a48", "x": 0.47, "y": 0.66, "tam": 0.024, "ancho": 0.6 },
+        { "texto": "Alianza Cien", "fuente": "garamond", "peso": 700, "color": "#f2f0ea", "x": 0.46, "y": 0.9, "tam": 0.065, "sombra": true }
+      ]
+    },
     "disfruta-tu-ocio": {
       "letra": { "fuente": "sans", "peso": 700 },
       "fondo": "#bcd8ee", "degrade": "#eef3f4",

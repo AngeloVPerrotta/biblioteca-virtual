@@ -151,6 +151,8 @@
     { "id": "fahrenheit-451", "estado": "sin-leer", "titulo": "Fahrenheit 451", "autor": "Ray Bradbury", "editorial": "Hyspamérica · Biblioteca de Ciencia Ficción", "alto": 18.5, "grosor": 1.3, "ancho": 11.5,
       "lomo": { "fondo": "#3552ad", "texto": "#f1f3f8", "fuente": "condensada", "fuenteAutor": "sans", "mayus": true, "orden": "titulo-autor", "logo": "letra", "logoTexto": "8", "colorLogo": "#f1f3f8", "gastado": 0.9, "brillo": 0.35 } },
     { "id": "tren-medianoche", "estado": "empezado", "titulo": "El tren de la medianoche", "autor": "Matt Haig", "editorial": "AdN", "alto": 23, "grosor": 2.4, "ancho": 15,
-      "lomo": { "fondo": "#1a2140", "texto": "#f2f2f2", "colorAutor": "#f0c53a", "fuente": "sans", "mayus": true, "autorMayus": true, "orden": "autor-titulo", "patron": "puntos", "acento": "#e8c23a", "brillo": 0.5 } }
+      "lomo": { "fondo": "#1a2140", "texto": "#f2f2f2", "colorAutor": "#f0c53a", "fuente": "sans", "mayus": true, "autorMayus": true, "orden": "autor-titulo", "patron": "puntos", "acento": "#e8c23a", "brillo": 0.5 } },
+    { "id": "dragon-princesa", "estado": "sin-leer", "titulo": "El dragón y la princesa", "autor": "Ernesto Sabato", "editorial": "Alianza · Alianza Cien", "alto": 17, "grosor": 0.7, "ancho": 11.5,
+      "lomo": { "fondo": "#efece4", "texto": "#1f1f1f", "fuente": "garamond", "fuenteAutor": "garamond", "autorMayus": true, "textoAutor": "Sábato", "orden": "autor-titulo", "logo": "texto", "logoTexto": "62", "colorLogo": "#1f1f1f", "gastado": 0.45 } }
   ]
 }
