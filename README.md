@@ -30,6 +30,10 @@ Hecha con [Three.js](https://threejs.org), TypeScript y Vite, publicada en Cloud
 - **Reloj de pared** con la hora de Buenos Aires.
 - En el celular, la biblioteca se ve vertical y el panel de libros sale desde abajo.
 
+## Ícono de la app
+
+Se puede agregar a la pantalla de inicio y abre a pantalla completa. El dibujo está en [`public/favicon.svg`](public/favicon.svg); de ahí salen `apple-touch-icon.png` (iPhone, 180 px y sin transparencia), los `icon-*.png` de [`manifest.webmanifest`](public/manifest.webmanifest) (Android) y `favicon-32.png`. Si se cambia, en el iPhone hay que borrar el acceso directo y volver a agregarlo.
+
 ## Cómo editar los datos
 
 Todo está en [`src/datos/biblioteca.json`](src/datos/biblioteca.json):

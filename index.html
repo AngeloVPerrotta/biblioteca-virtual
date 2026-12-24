@@ -6,7 +6,33 @@
     <meta name="theme-color" content="#17110d" />
     <title>Biblioteca</title>
     <meta name="description" content="Una habitación cálida con mis libros, mi wishlist y lo que estoy leyendo." />
+    <!-- Ícono y nombre al agregarla a la pantalla de inicio (sin apple-touch-icon, el iPhone pone una «B») -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Biblioteca" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // Abierta desde la pantalla de inicio del iPhone, iOS 26 arma la vista más corta que la pantalla (le falta el alto
+      // de la barra de arriba). La agranda si la raíz mide 100vh; si a los 4 s sigue corta, se vuelve al 100 % normal.
+      if (navigator.standalone === true) {
+        const raiz = document.documentElement;
+        raiz.classList.add('app-ios');
+        const corta = () => {
+          if (!matchMedia('(orientation: portrait)').matches) return false;
+          const d = document.createElement('div');
+          d.style.cssText = 'position:fixed;top:0;bottom:0;left:0;width:0;visibility:hidden;pointer-events:none';
+          raiz.appendChild(d);
+          const falta = Math.max(screen.width, screen.height) - d.getBoundingClientRect().bottom;
+          d.remove();
+          return falta > 2;
+        };
+        setTimeout(() => corta() && setTimeout(() => corta() && raiz.classList.add('ios-corta'), 1500), 2500);
+      }
+    </script>
   </head>
   <body>
     <canvas id="escena" aria-label="Habitación con la biblioteca en 3D"></canvas>

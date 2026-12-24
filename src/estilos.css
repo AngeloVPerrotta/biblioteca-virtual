@@ -60,6 +60,17 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* App abierta desde la pantalla de inicio del iPhone (ver el script de index.html) */
+html.app-ios,
+html.app-ios body {
+  height: 100vh;
+}
+
+html.app-ios.ios-corta,
+html.app-ios.ios-corta body {
+  height: 100%;
+}
+
 #escena {
   position: fixed;
   inset: 0;
